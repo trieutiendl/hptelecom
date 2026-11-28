@@ -47,7 +47,10 @@ decoded = plistlib.loads(subprocess.check_output(["security", "cms", "-D", "-i",
 entitlements = decoded.get("Entitlements", {})
 if decoded.get("TeamIdentifier") != [TEAM_ID]:
     raise ValueError("Provisioning profile belongs to a different Apple team")
-if entitlements.get("application-identifier") != f"{TEAM_ID}.{BUNDLE_ID}":
+profile_app_id = entitlements.get("application-identifier") or entitlements.get(
+    "com.apple.application-identifier"
+)
+if profile_app_id != f"{TEAM_ID}.{BUNDLE_ID}":
     raise ValueError("Provisioning profile does not match vn.hptelecom.map")
 if entitlements.get("get-task-allow") is not False:
     raise ValueError("A Mac App Store distribution profile is required")
