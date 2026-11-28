@@ -41,6 +41,15 @@ config_path = Path("electron-builder.mas.json")
 config = json.loads(config_path.read_text(encoding="utf-8"))
 config.setdefault("directories", {})["app"] = "."
 config_path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+signing_config_path = Path("electron-builder.mas.cjs")
+signing_config = signing_config_path.read_text(encoding="utf-8")
+installer_identity_override = "if (installerIdentity) config.mas.identity = installerIdentity;"
+if installer_identity_override not in signing_config:
+    raise RuntimeError("Expected MAS installer-identity override was not found")
+signing_config_path.write_text(
+    signing_config.replace(installer_identity_override, ""), encoding="utf-8"
+)
 PY
 npm install --no-audit --no-fund
 
