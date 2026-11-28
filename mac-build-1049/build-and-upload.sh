@@ -28,7 +28,7 @@ if [[ ! -f "$source_b64" ]]; then
   echo "Encrypted HP Map source archive is missing."
   exit 2
 fi
-base64 --decode "$source_b64" > "$ENCRYPTED"
+base64 -D -i "$source_b64" -o "$ENCRYPTED"
 node "$REPO_ROOT/mac-build-1049/crypt.cjs" decrypt "$ENCRYPTED" "$ARCHIVE"
 unzip -q "$ARCHIVE" -d "$SOURCE"
 
