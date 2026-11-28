@@ -52,7 +52,7 @@ profile_app_id = entitlements.get("application-identifier") or entitlements.get(
 )
 if profile_app_id != f"{TEAM_ID}.{BUNDLE_ID}":
     raise ValueError("Provisioning profile does not match vn.hptelecom.map")
-if entitlements.get("get-task-allow") is not False:
+if entitlements.get("get-task-allow", False) is not False:
     raise ValueError("A Mac App Store distribution profile is required")
 if decoded.get("ExpirationDate", datetime.datetime.min) <= datetime.datetime.now():
     raise ValueError("Mac App Store provisioning profile has expired")
