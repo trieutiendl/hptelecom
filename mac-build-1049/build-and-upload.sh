@@ -33,6 +33,15 @@ node "$REPO_ROOT/mac-build-1049/crypt.cjs" decrypt "$ENCRYPTED" "$ARCHIVE"
 unzip -q "$ARCHIVE" -d "$SOURCE"
 
 cd "$SOURCE"
+python3 - <<'PY'
+import json
+from pathlib import Path
+
+config_path = Path("electron-builder.mas.json")
+config = json.loads(config_path.read_text(encoding="utf-8"))
+config.setdefault("directories", {})["app"] = "."
+config_path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+PY
 npm install --no-audit --no-fund
 
 python3 "$REPO_ROOT/mac-build-1049/prepare-signing.py"
